@@ -17,6 +17,11 @@ exchange that adds ML-KEM, the post-quantum algorithm NIST standardized in
 2024 (FIPS 203). Chrome and Firefox already use it whenever the server
 supports it.
 
+> **Note, November 30, 2026.** Anthropic is reported to be about to publish a
+> quantum attack affecting ML-KEM. I haven't seen a paper. The measurements
+> below still stand, but how much protection ML-KEM adds may need another look.
+> Details and sources are in [the README](README.md#why-this-matters).
+
 Given this, I wanted to know: how many servers actually do? I wrote a small
 Go tool, pq-census, and checked the 10,000 most popular websites.
 

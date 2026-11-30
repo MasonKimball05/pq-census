@@ -18,6 +18,17 @@ exchange such as **X25519MLKEM768**, which pairs classic X25519 with ML-KEM, the
 lattice-based KEM that NIST standardized in 2024 as FIPS 203. The session stays
 secure unless *both* parts are broken.
 
+> **Note, November 30, 2026.** News outlets, including [the Guardian](https://www.theguardian.com/technology/2026/nov/30/anthropic-to-announce-it-has-cracked-encryption-designed-to-protect-against-quantum-computers)
+> and [The Decoder](https://the-decoder.com/anthropic-reportedly-used-claude-to-find-a-potential-flaw-in-encryption-meant-to-withstand-future-quantum-computers/),
+> report that Anthropic plans to publish a quantum attack affecting ML-KEM. I
+> haven't seen a paper, so I can't say what it would cost against ML-KEM-768,
+> the parameter set in X25519MLKEM768. The reporting describes a theoretical
+> result that needs a quantum computer and no practical attack today. The
+> measurements here are unaffected, since they record which key exchange each
+> server chose. If the result holds and becomes practical, the hybrid would lose
+> its protection against a future quantum computer, because X25519 doesn't
+> provide any. I'll update this once I've read the paper.
+
 Browsers already offer it. Whether you get it depends on the server, and so on
 who runs the server. This measures that.
 
