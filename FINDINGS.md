@@ -17,10 +17,12 @@ exchange that adds ML-KEM, the post-quantum algorithm NIST standardized in
 2024 (FIPS 203). Chrome and Firefox already use it whenever the server
 supports it.
 
-> **Note, updated December 2, 2026.** Anthropic published a quantum attack on
+> **Note, updated December 3, 2026.** Anthropic published a quantum attack on
 > the math behind ML-KEM on November 30. It is far from practical against the
 > ML-KEM sets in use, and reviewers recommend continuing to adopt ML-KEM in
-> hybrids. The measurements below still stand. Details and sources are in
+> hybrids. On December 3 Cloudflare moved its own post-quantum deadline up to
+> 2027 over undisclosed findings about RSA and elliptic curve cryptography, which
+> is a separate issue. The measurements below still stand. Details and sources are in
 > [the README](README.md#why-this-matters).
 
 Given this, I wanted to know: how many servers actually do? I wrote a small

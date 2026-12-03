@@ -18,7 +18,7 @@ exchange such as **X25519MLKEM768**, which pairs classic X25519 with ML-KEM, the
 lattice-based KEM that NIST standardized in 2024 as FIPS 203. The session stays
 secure unless *both* parts are broken.
 
-> **Note, updated December 2, 2026.** On November 30 Anthropic published
+> **Note, updated December 3, 2026.** On November 30 Anthropic published
 > [four papers with a Lean formalization](https://github.com/anthropics/formal-math/tree/main/lattices).
 > The main one gives a quasi-polynomial quantum algorithm for Module-LWE, the
 > problem ML-KEM rests on. Its speedup is asymptotic. It grows with the ring
@@ -33,6 +33,15 @@ secure unless *both* parts are broken.
 > cryptography, with hybrids like X25519MLKEM768. The measurements here are
 > unaffected, since they record which key exchange each server chose, and the
 > hybrid still adds the protection it was chosen for.
+>
+> Separately, on December 3 Cloudflare
+> [moved its full post-quantum migration from 2029 to 2027](https://blog.cloudflare.com/project-quantum-leap/),
+> citing a joint statement from NSA, CISA and the Office of the National Cyber
+> Director that new, AI-accelerated discoveries affect "some cryptography currently
+> in use." The concern there is RSA and elliptic curve cryptography, not ML-KEM,
+> and it mostly affects certificates and signatures. No details are public yet.
+> It doesn't change the key exchange results here, but it is another reason to
+> finish the move.
 
 Browsers already offer it. Whether you get it depends on the server, and so on
 who runs the server. This measures that.
