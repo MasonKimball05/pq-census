@@ -18,16 +18,21 @@ exchange such as **X25519MLKEM768**, which pairs classic X25519 with ML-KEM, the
 lattice-based KEM that NIST standardized in 2024 as FIPS 203. The session stays
 secure unless *both* parts are broken.
 
-> **Note, November 30, 2026.** News outlets, including [the Guardian](https://www.theguardian.com/technology/2026/nov/30/anthropic-to-announce-it-has-cracked-encryption-designed-to-protect-against-quantum-computers)
-> and [The Decoder](https://the-decoder.com/anthropic-reportedly-used-claude-to-find-a-potential-flaw-in-encryption-meant-to-withstand-future-quantum-computers/),
-> report that Anthropic plans to publish a quantum attack affecting ML-KEM. I
-> haven't seen a paper, so I can't say what it would cost against ML-KEM-768,
-> the parameter set in X25519MLKEM768. The reporting describes a theoretical
-> result that needs a quantum computer and no practical attack today. The
-> measurements here are unaffected, since they record which key exchange each
-> server chose. If the result holds and becomes practical, the hybrid would lose
-> its protection against a future quantum computer, because X25519 doesn't
-> provide any. I'll update this once I've read the paper.
+> **Note, updated December 2, 2026.** On November 30 Anthropic published
+> [four papers with a Lean formalization](https://github.com/anthropics/formal-math/tree/main/lattices).
+> The main one gives a quasi-polynomial quantum algorithm for Module-LWE, the
+> problem ML-KEM rests on. Its speedup is asymptotic. It grows with the ring
+> degree, while ML-KEM fixes the degree at 256 and gets stronger by adding rank.
+> The release itself says the algorithms "are not practical for the parameter sets of
+> ML-KEM and ML-DSA." The [Cryptography Incident Review Group](https://cirg.org/statements/1/)
+> found it needs vastly more computation than the best attacks already known.
+> Even 2<sup>1000</sup> quantum operations would fall far short of breaking ML-KEM-512, the
+> smallest set, so ML-KEM-768 in X25519MLKEM768 is further out of reach.
+> Anthropic reported no improvement in classical attacks. The group expects the
+> attack to be improved and recommends continuing the move to post-quantum
+> cryptography, with hybrids like X25519MLKEM768. The measurements here are
+> unaffected, since they record which key exchange each server chose, and the
+> hybrid still adds the protection it was chosen for.
 
 Browsers already offer it. Whether you get it depends on the server, and so on
 who runs the server. This measures that.
